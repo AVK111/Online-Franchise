@@ -43,7 +43,7 @@ const getUserProfile = async (req, res) => {
             });
         }
 
-        // 🎯 FIX: Using ExpressionAttributeNames to safely project the 'role' attribute
+        // FIX: Using ExpressionAttributeNames to safely project the 'role' attribute
         const params = {
             TableName: USERS_TABLE,
             Key: { userId }, // Looking up by Partition Key
@@ -76,7 +76,7 @@ const getUserProfile = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("❌ Get Profile error:", error);
+        console.error(" Get Profile error:", error);
         res.status(500).json({ 
             success: false, 
             error: "Error retrieving user profile",
@@ -172,7 +172,7 @@ app.post("/api/v1/auth/register", async (req, res) => {
       }
     });
   } catch (error) {
-     console.error("❌ Registration error:", error);
+     console.error(" Registration error:", error);
     res.status(500).json({ 
       success: false, 
       error: "Error registering user",
@@ -227,7 +227,7 @@ app.post("/api/v1/auth/login", async (req, res) => {
     // Remove password from response
     const { password: _, ...userWithoutPassword } = user;
 
-    console.log(`✅ User logged in: ${email}`);
+    console.log(` User logged in: ${email}`);
 
     res.status(200).json({
       success: true,
@@ -238,7 +238,7 @@ app.post("/api/v1/auth/login", async (req, res) => {
       },
     });
   } catch (error) {
-    console.error("❌ Login error:", error);
+    console.error(" Login error:", error);
     res.status(500).json({ 
       success: false, 
       error: "Error logging in",
@@ -282,25 +282,25 @@ app.get("*", (req, res) => {
 const PORT = process.env.PORT || 5000;
 const server = app.listen(PORT, "0.0.0.0", () => {
   console.log("=".repeat(50));
-  console.log(`✅ Server running on port ${PORT}`);
-  console.log(`✅ Using AWS SDK v3`);
-  console.log(`✅ DynamoDB Table: ${USERS_TABLE}`);
-  console.log(`✅ Email GSI: ${EMAIL_INDEX}`);
-  console.log(`✅ Frontend path: ${frontendPath}`);
+  console.log(` Server running on port ${PORT}`);
+  console.log(` Using AWS SDK v3`);
+  console.log(` DynamoDB Table: ${USERS_TABLE}`);
+  console.log(` Email GSI: ${EMAIL_INDEX}`);
+  console.log(` Frontend path: ${frontendPath}`);
   console.log("=".repeat(50));
 });
 
 process.on('unhandledRejection', (err) => {
-  console.error('❌ UNHANDLED REJECTION:', err);
+  console.error(' UNHANDLED REJECTION:', err);
   server.close(() => process.exit(1));
 });
 
 process.on('uncaughtException', (err) => {
-  console.error('❌ UNCAUGHT EXCEPTION:', err);
+  console.error(' UNCAUGHT EXCEPTION:', err);
   process.exit(1);
 });
 
 process.on('SIGTERM', () => {
-  console.log('👋 SIGTERM received');
-  server.close(() => console.log('✅ Server closed'));
+  console.log(' SIGTERM received');
+  server.close(() => console.log('Server closed'));
 });
